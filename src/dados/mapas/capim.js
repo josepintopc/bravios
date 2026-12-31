@@ -1,0 +1,46 @@
+// Letras da grade: veja a legenda em index.js
+import { falaDuelo, venceu } from '../duelos.js';
+import { porFase } from '../historia.js';
+export default {
+  id: 'capim', nome: 'Trilha do Capim', cenario: 'campo', musica: 'trilha', chao: 'grama', palido: 0.25,
+  grade: [
+    '##############################################',
+    '##....#..#.#.#..#..##..#...#...#.##...###.#..#',
+    '##o......,................#.###,.....,......##',
+    '##...,..,..................#####.#......###.##',
+    '#......###..#,............o.###.".......####.#',
+    '#.....#####,.....,..,...,...."""""""..#.###.##',
+    '#.....,###....::::::::::...."""""""""o....o..#',
+    '##..........:::::::::::::.o"""""""""""#.....##',
+    '#..........::::..o....:""""""""""""""......s##',
+    '#..s....#:::::....o#.."""""""""""""".....:::::',
+    '::::::::::::......"""."""""""..."......#::::::',
+    ':::::::::::...,."""""""""""""......,,..::::.##',
+    '#........."...,.""""""""""""....,.....::::...#',
+    '#..#...""""""".."""""""..o:::::::....::::....#',
+    '#.....""""""""".,."""......:::::::::::::....##',
+    '#...."""""""""""..,......#.o....:::::::.,,...#',
+    '#.....""""""""~~~~~..###.....................#',
+    '##.#.,.""""""~~~~~~~.###...,.......""""""....#',
+    '#........."...~~~~~..###..........""""""""..##',
+    '#..................................""""""....#',
+    '###..#.#..##.##....###.#............##.......#',
+    '##############################################',
+  ],
+  casas: [], objetos: [],
+  saidas: [
+    { x: 0, y: 10, para: 'vila', px: 32, py: 13, dir: 'esquerda' }, { x: 0, y: 11, para: 'vila', px: 32, py: 14, dir: 'esquerda' },
+    { x: 45, y: 9, para: 'rio', px: 1, py: 31, dir: 'direita' }, { x: 45, y: 10, para: 'rio', px: 1, py: 32, dir: 'direita' },
+  ],
+  placas: [{ x: 3, y: 9, texto: 'Trilha do Capim. Se o mato mexer e não houver vento, não é o vento.' }, { x: 43, y: 8, texto: 'A leste: Trilha do Rio. Procure a ponte.' }],
+  encontros: { chance: 0.13, lista: [{ id: 'lesmario', peso: 70, niveis: [2, 3] }, { id: 'lampirro', peso: 30, niveis: [2, 4] }] },
+  gente: [
+    { id: 'tonho1', nome: 'Tonho', visual: 'tonho', x: 8, y: 10, dir: 'esquerda', duelo: 'tonho1', area: [3, 9, 3, 5], aparece: j => !venceu(j, 'tonho1'), fala: falaDuelo('tonho1') },
+    { id: 'lia', nome: 'Lia', visual: 'lia', x: 12, y: 5, dir: 'baixo', presente: ['fruta', 2], fala: porFase(null,
+      ['Sou rondeira há dez anos. Aprendi uma coisa só: escute antes de lutar.', 'No alto da luta aparece o jeito do bravio. Arisco quer calma, curioso quer fruta, valente quer respeito.', 'Quando a confiança estiver alta, estenda a Fita. Tome, para começar.'],
+      ['Você venceu a mestra? Dez anos de estrada e eu nunca consegui.'], ['Ouvi daqui quando os cantos passaram. Correram por cima do capim feito vento.']) },
+    { id: 'rita', nome: 'Rita', visual: 'rita', x: 17, y: 5, dir: 'baixo', duelo: 'rita', vigia: 3, fala: falaDuelo('rita') },
+    { id: 'gil', nome: 'Gil', visual: 'gil', x: 31, y: 12, dir: 'baixo', duelo: 'gil', vigia: 3, fala: falaDuelo('gil') },
+    { id: 'tito', nome: 'Tito', visual: 'tito', x: 35, y: 13, dir: 'esquerda', passeia: 1, fala: porFase(null, ['Achei uma lesma com um jardim nas costas! Ela me deixou regar.', 'O capim em volta da pedra é o melhor lugar para encontrar bravio.'], null, ['A lesma do jardim agora canta. Baixinho, mas canta!']) },
+  ],
+};

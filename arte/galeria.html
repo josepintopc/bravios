@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bravios: galeria de arte</title><link rel="stylesheet" href="../estilo.css">
+<style>
+#tela { max-width: 1080px; } .g { display: grid; gap: 14px; } .g > header { color: var(--papel); display: grid; gap: 8px; } .g h1 { font-size: 44px; color: var(--ouro); } .g a { color: var(--ouro); }
+.linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; } .ficha { background: var(--papel); border: 3px solid var(--tinta); border-radius: 6px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.ficha h2 { display: flex; justify-content: space-between; align-items: center; font-size: 28px; } .ficha .grande { width: 256px; max-width: 100%; margin: auto; } .par { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-align: center; font-size: 17px; background: var(--papel2); padding: 8px; border-radius: 4px; } .par img { width: 128px; max-width: 100%; margin: auto; }
+</style></head><body><main id="tela"></main>
+<script type="module">
+import { COM_ARTE } from './sprites/lista.js';
+import { BASES, CRIATURAS } from '../src/dados/criaturas.js';
+import { etiqueta, sprite } from '../src/dom.js';
+let rara = false; const tela = document.getElementById('tela');
+const linhas = BASES.map(id => { const l = []; for (let c = CRIATURAS[id]; c; c = c.evolui && CRIATURAS[c.evolui.para]) if (COM_ARTE.includes(c.id)) l.push(c); return l; });
+const ver = () => { tela.innerHTML = `<div class="g"><header><h1>Galeria de arte</h1><p>Seis linhas e ${COM_ARTE.length} criaturas, em 64 por 56 pontos. <a href="../index.html">Voltar ao jogo</a></p><div class="fila"><button data-r="0" aria-pressed="${!rara}">Cor comum</button><button data-r="1" aria-pressed="${rara}">Cor rara</button></div></header>${linhas.map(l => `<section class="linha">${l.map(c => `<article class="ficha"><h2>${c.nome}${etiqueta(c.tipo)}</h2><img class="grande" src="${sprite(c.id, 'frente', rara)}" alt="${c.nome} de frente" width="256" height="224"><div class="par"><div><img src="${sprite(c.id, 'costas', rara)}" alt="" width="128" height="112">Costas</div><div><img src="${sprite(c.id, 'golpe', rara)}" alt="" width="128" height="112">Golpe</div></div><p>${c.nota}</p></article>`).join('')}</section>`).join('')}</div>`; };
+globalThis.voltarDoAndroid = () => { location.replace('../index.html'); return true; };
+tela.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { rara = b.dataset.r === '1'; ver(); } }); ver();
+</script></body></html>
